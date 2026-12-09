@@ -1,6 +1,6 @@
 ARG RUN
 
-FROM node:24-alpine@sha256:7d55d6023106f9c90ddf946e98fcbc979b53c2f5141e7b5b9fd3d115330e832a as builderenv
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 as builderenv
 
 WORKDIR /app
 
@@ -33,7 +33,7 @@ RUN npm ci --omit=dev
 
 ########################## END OF BUILD STAGE ##########################
 
-FROM node:24-alpine@sha256:7d55d6023106f9c90ddf946e98fcbc979b53c2f5141e7b5b9fd3d115330e832a
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
 
 RUN apk update
 RUN apk add --no-cache tini \
